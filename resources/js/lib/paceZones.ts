@@ -18,6 +18,6 @@ export const getZoneForPace = (pace: number, zones: PaceZone[]): PaceZone | null
   return sorted.find(z => pace >= z.minSeconds && pace <= z.maxSeconds) ?? null;
 }
 
-export const paceZoneColors = (zone: PaceZone): ColorConfig | null => {
-  return zoneColors[zone.zoneNumber] ?? null;
+export const paceZoneColors = (zoneNumber: number): ColorConfig | null => {
+  return zoneColors[zoneNumber] ?? null;
 }

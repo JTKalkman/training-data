@@ -38,7 +38,7 @@ const availableFields = computed(() => {
 
 const heartRateColorZones = computed<ColorZone[]>(() => {
   return props.heartRateZones.map((zone) => {
-    const colorConfig: ColorConfig | null = zone.color ? heartRateZoneColors(zone.zone_number) : null;
+    const colorConfig: ColorConfig | null = heartRateZoneColors(zone.zone_number); // TODO: CamelCase please...
 
     return {
       min: zone.min_bpm,
@@ -50,7 +50,7 @@ const heartRateColorZones = computed<ColorZone[]>(() => {
 
 const paceColorZones = computed<ColorZone[]>(() => {
   return props.paceZones.map((zone) => {
-    const colorConfig: ColorConfig | null = paceZoneColors(zone);
+    const colorConfig: ColorConfig | null = paceZoneColors(zone.zoneNumber);
 
     return {
       min: zone.minSeconds,
