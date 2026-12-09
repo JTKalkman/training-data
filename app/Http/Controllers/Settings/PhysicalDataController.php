@@ -39,6 +39,14 @@ class PhysicalDataController extends Controller
         $user = $request->user();
         $data = $request->validated();
 
+        // Set the users date of birth and sex.
+        if ($data['sex'] || $data['date_of_birth']) {
+            $user->update([
+                'sex' => $data['sex'],
+                'date_of_birth' => $data['date_of_birth'],
+            ]);
+        }
+
         // Triggers PhysicalDataObserver.
         $physicalData = PhysicalData::firstOrNew(['user_id' => $user->id]);
         $physicalData->fill($data)->save();
