@@ -12,8 +12,6 @@ class ParsedHeartRateZoneData
 
     public int $maxBpm;
 
-    public ?string $color;
-
     public ?int $inZoneSeconds;
 
     public function __construct(array $data)
@@ -22,7 +20,6 @@ class ParsedHeartRateZoneData
         $this->name = $data['name'];
         $this->minBpm = $data['min_bpm'];
         $this->maxBpm = $data['max_bpm'];
-        $this->color = $data['color'];
         $this->inZoneSeconds = $data['in_zone_seconds'];
     }
 }

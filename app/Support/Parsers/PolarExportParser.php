@@ -104,14 +104,12 @@ class PolarExportParser implements ParserInterface
 
                     foreach ($mapped as $zoneNumber => $heartRateZone) {
                         $name = $zoneSystem[$zoneNumber + 1]['name'] ?? null;
-                        $color = $zoneSystem[$zoneNumber + 1]['color'] ?? null;
 
                         $heartRateZones[] = new ParsedHeartRateZoneData([
                             'zone_number' => (int) $zoneNumber,
                             'name' => (string) $name,
                             'min_bpm' => (int) $heartRateZone['lowerLimit'],
                             'max_bpm' => (int) $heartRateZone['upperLimit'],
-                            'color' => (string) $color,
                             'in_zone_seconds' => (int) round($heartRateZone['inZone'] / 1000)
                         ]);
                     }

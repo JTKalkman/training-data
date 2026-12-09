@@ -104,7 +104,6 @@ class TrainingSessionImporter
                 'name' => $heartRateZone->name,
                 'min_bpm' => $heartRateZone->minBpm,
                 'max_bpm' => $heartRateZone->maxBpm,
-                'color' => $heartRateZone->color,
                 'in_zone_seconds' => $heartRateZone->inZoneSeconds,
             ]);
         }
