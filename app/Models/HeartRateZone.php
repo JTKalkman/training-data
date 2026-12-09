@@ -13,7 +13,6 @@ class HeartRateZone extends Model
         'name',
         'min_bpm',
         'max_bpm',
-        'color',
         'in_zone_seconds',
     ];
 

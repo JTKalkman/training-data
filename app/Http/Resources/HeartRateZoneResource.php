@@ -16,7 +16,6 @@ class HeartRateZoneResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'color' => $this->color,
             'zone_number' => $this->zone_number,
             'name' => $this->name,
             'min_bpm' => $this->min_bpm,

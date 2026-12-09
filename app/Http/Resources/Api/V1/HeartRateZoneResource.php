@@ -19,7 +19,6 @@ class HeartRateZoneResource extends JsonResource
             'name' => $this->name,
             'minBpm' => $this->min_bpm,
             'maxBpm' => $this->max_bpm,
-            'color' => $this->color,
             'inZoneSeconds' => $this->in_zone_seconds,
         ];
     }

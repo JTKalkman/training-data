@@ -53,7 +53,6 @@ class PolarCsvParser implements ParserInterface
                 'name' => $heartRateZone['name'],
                 'min_bpm' => $heartRateZone['min_bpm'],
                 'max_bpm' => $heartRateZone['max_bpm'],
-                'color' => $heartRateZone['color'],
             ]);
         }, $fakeHeartRateZones);
 

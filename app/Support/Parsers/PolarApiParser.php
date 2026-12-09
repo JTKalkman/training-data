@@ -100,7 +100,6 @@ class PolarApiParser implements ParserInterface
             $name = $zoneSystem[$zoneNumber]['name'] ?? null;
             $minBpm = isset($heartRateZone['lower_limit']) ? ((int) $heartRateZone['lower_limit']) : null;
             $maxBpm = isset($heartRateZone['upper_limit']) ? ((int) $heartRateZone['upper_limit']) : null;
-            $color = $zoneSystem[$zoneNumber]['color'] ?? null;
             $inZoneSeconds = isset($heartRateZone['in_zone']) ? Duration::fromIso($heartRateZone['in_zone']) : null;
 
             $HeartRateZones[] = new ParsedHeartRateZoneData([
@@ -108,7 +107,6 @@ class PolarApiParser implements ParserInterface
                 'name' => $name,
                 'min_bpm' => $minBpm,
                 'max_bpm' => $maxBpm,
-                'color' => $color,
                 'in_zone_seconds' => $inZoneSeconds,
             ]);
         }
