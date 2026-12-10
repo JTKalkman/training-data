@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
-import { type BreadcrumbItem } from '@/types';
+import { User, type BreadcrumbItem } from '@/types';
 import PhysicalDataController from '@/actions/App/Http/Controllers/Settings/PhysicalDataController';
 import { edit } from '@/routes/physical-data';
 import { route } from 'ziggy-js';
@@ -17,6 +17,9 @@ import { PhysicalData } from '@/types/physical-data';
 type Props = {
   physicalData: {
     data: PhysicalData
+  },
+  user: {
+    data: User
   }
 };
 
@@ -27,7 +30,9 @@ const breadcrumbItems: BreadcrumbItem[] = [{
   href: edit().url,
 }];
 
-const dateOfBirth = ref(props.physicalData.data.dateOfBirth ?? '');
+const dateOfBirth = ref(props.user.data.dateOfBirth ?? '');
+const sex = ref(props.user.data.sex);
+
 const weight = ref(props.physicalData.data.weightKg ?? '');
 const height = ref(props.physicalData.data.heightCm ?? '');
 
@@ -37,7 +42,6 @@ const sexOptions = [
   { value: 'prefer_not_to_say', label: 'Prefer not to say' },
 ] as const;
 
-const sex = ref(props.physicalData.data.sex ?? '');
 const restingHeartRate = ref(props.physicalData.data.restingHeartRate ?? '');
 const maxHeartRate = ref(props.physicalData.data.maxHeartRate ?? '');
 const aerobicThreshold = ref(props.physicalData.data.aerobicThresholdBpm ?? '');

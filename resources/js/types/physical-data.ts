@@ -1,8 +1,6 @@
 export interface PhysicalData {
-  dateOfBirth?: string;
   weightKg?: number;
   heightCm?: number;
-  sex?: string;
   restingHeartRate?: number;
   maxHeartRate?: number;
   aerobicThresholdBpm?: number;

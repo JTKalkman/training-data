@@ -18,10 +18,8 @@ class PhysicalData extends Model
      * zones page set it.
      */
     protected $fillable = [
-        'date_of_birth',
         'weight_kg',
         'height_cm',
-        'sex',
         'resting_heart_rate',
         'max_heart_rate',
         'aerobic_threshold_bpm',
@@ -41,13 +39,6 @@ class PhysicalData extends Model
                 ? PaceCalculator::fromSeconds($this->mas_seconds_per_km)
                 : null,
         );
-    }
-
-    protected function casts(): array
-    {
-        return [
-            'date_of_birth' => 'date:Y-m-d',
-        ];
     }
 
     public function user(): BelongsTo
