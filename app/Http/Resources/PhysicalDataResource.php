@@ -11,8 +11,6 @@ class PhysicalDataResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'dateOfBirth'           => $this->date_of_birth?->format('Y-m-d'),
-            'sex'                   => $this->sex,
             'weightKg'              => $this->weight_kg,
             'heightCm'              => $this->height_cm,
             'restingHeartRate'      => $this->resting_heart_rate,
