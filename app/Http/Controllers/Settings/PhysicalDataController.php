@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\EstimateHeartRateRequest;
 use App\Http\Requests\Settings\PhysicalDataUpdateRequest;
 use App\Http\Resources\PhysicalDataResource;
+use App\Http\Resources\UserResource;
 use App\Models\PhysicalData;
 use App\Support\Services\HeartRateEstimationService;
 use Carbon\Carbon;
@@ -28,6 +29,7 @@ class PhysicalDataController extends Controller
             'physicalData' => new PhysicalDataResource(
                 PhysicalData::firstOrNew(['user_id' => $user->id])
             ),
+            'user' => new UserResource($user)
         ]);
     }
 
