@@ -24,11 +24,11 @@ class PhysicalDataController extends Controller
     public function edit(Request $request): Response
     {
         $user = $request->user();
+        $physicalData = $user->physicalData()->latest()->first() 
+            ?? new PhysicalData(['user_id' => $user->id]);
 
         return Inertia::render('settings/PhysicalData', [
-            'physicalData' => new PhysicalDataResource(
-                PhysicalData::firstOrNew(['user_id' => $user->id])
-            ),
+            'physicalData' => new PhysicalDataResource($physicalData),
             'user' => new UserResource($user)
         ]);
     }
@@ -49,9 +49,7 @@ class PhysicalDataController extends Controller
             ]);
         }
 
-        // Triggers PhysicalDataObserver.
-        $physicalData = PhysicalData::firstOrNew(['user_id' => $user->id]);
-        $physicalData->fill($data)->save();
+        new PhysicalData()->record($user, $data);
 
         return to_route('physical-data.edit');
     }
