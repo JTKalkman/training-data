@@ -18,6 +18,7 @@ class PhysicalData extends Model
      * zones page set it.
      */
     protected $fillable = [
+        'user_id',
         'weight_kg',
         'height_cm',
         'resting_heart_rate',
