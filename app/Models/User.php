@@ -71,8 +71,8 @@ class User extends Authenticatable
         return $this->hasMany(Device::class);
     }
 
-    public function physicalData(): HasOne
+    public function physicalData(): hasMany
     {
-        return $this->hasOne(PhysicalData::class);
+        return $this->hasMany(PhysicalData::class);
     }
 }
