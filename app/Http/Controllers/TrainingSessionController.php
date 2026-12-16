@@ -19,7 +19,14 @@ class TrainingSessionController extends Controller
             'paceZoneSet.paceZones' => fn ($q) => $q->orderBy('zone_number'),
         ]);
 
-        $masSecondsPerKm = $session->user->physicalData->mas_seconds_per_km ?? null;
+        $user = $session->user;
+        $masSecondsPerKm = null;
+        $physicalData = $user->physicalData()->latest()->first();
+
+        if ($physicalData) {
+            $masSecondsPerKm = $physicalData->mas_seconds_per_km ?? null;
+        }
+
         if ($session->sportType->name === 'running' && $session->paceZoneSet === null && isset($masSecondsPerKm)) {
             $session->effectivePaceZoneSet($masSecondsPerKm, 'polar_mas_5');
         }
