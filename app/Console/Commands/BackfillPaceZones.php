@@ -16,7 +16,7 @@ class BackfillPaceZones extends Command
     {
         $progressBar = $this->output->createProgressBar();
     
-        $TrainingSessions = TrainingSession::whereHas('sportType', fn ($q) => $q->where('name', 'running'))
+        TrainingSession::whereHas('sportType', fn ($q) => $q->where('name', 'running'))
             ->whereNull('pace_zone_set_id')
             ->with('user.physicalData')
             ->lazy(200)
@@ -24,18 +24,18 @@ class BackfillPaceZones extends Command
                 $progressBar->advance();
 
                 $user = $trainingSession->user;
-                $physicalData = $user->physicalData;
+                $physicalData = $user->physicalData()->latest()->first();
                 $mas = $physicalData->mas_seconds_per_km;
 
                 if ($mas === null) return;
 
                 $set = $physicalData->activePaceZoneSet
-                    ?? PaceZoneSet::forMas($user, $mas);
+                    ?? PaceZoneSet::forMas($user, $physicalData, $mas);
 
                 $trainingSession->update([
                     'pace_zone_set_id' => $set->id,
                     'pace_zone_set_is_estimated' => true,
-                ]);                
+                ]);
             });
 
         $progressBar->finish();
