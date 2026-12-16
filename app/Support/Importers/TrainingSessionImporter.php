@@ -70,11 +70,11 @@ class TrainingSessionImporter
 
         // Link running training session to the current active pace zone.
         if ($trainingSession->sportType->name === 'running') {
-            $physicalData = $user->physicalData;
+            $physicalData = $user->physicalData; // Any update here required?
             $mas = $physicalData->mas_seconds_per_km;
 
             if ($mas !== null) {
-                $set = $physicalData->activePaceZoneSet ?? PaceZoneSet::forMas($user, $mas);
+                $set = $physicalData->activePaceZoneSet ?? PaceZoneSet::forMas($physicalData);
 
                 $trainingSession->update([
                     'pace_zone_set_id' => $set->id,

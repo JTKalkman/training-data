@@ -31,27 +31,32 @@ class PaceZoneSet extends Model
         return $this->hasMany(PhysicalData::class, 'active_pace_zone_set_id');
     }
 
-    public static function forMas(user $user, int $masSecondsPerKm): PaceZoneSet
+    public static function forMas(PhysicalData $physicalData): PaceZoneSet
     {
-        return DB::transaction(function () use ($user, $masSecondsPerKm) {
+        return DB::transaction(function () use ($physicalData) {
             $set = self::firstOrCreate([
-                'user_id' => $user->id,
+                'user_id' => $physicalData->user_id,
                 'source' => 'default',
                 'scheme' => 'polar_mas_5',
-                'mas_seconds_per_km' => $masSecondsPerKm,
+                'mas_seconds_per_km' => $physicalData->mas_seconds_per_km,
             ]);
 
+            /**
+             * A new default pace zone set was created because there wasn't any.
+             * Generate new default pace zones and make this the active pace zone set
+             * in the latest physical data from the user.
+             */
             if ($set->wasRecentlyCreated) {
                 $zones = (new PaceZoneGenerator())->default(
                     config('pace_zones.polar_mas_5'),
-                    $masSecondsPerKm
+                    $physicalData->mas_seconds_per_km
                 );
     
                 foreach ($zones as $zone) {
                     $set->paceZones()->create($zone);
                 }
 
-                $user->physicalData()->update([
+                $physicalData->update([
                     'active_pace_zone_set_id' => $set->id
                 ]);
             }

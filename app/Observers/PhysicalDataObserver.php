@@ -23,6 +23,6 @@ class PhysicalDataObserver
          */
         $physicalData->active_pace_zone_set_id = $physicalData->mas_seconds_per_km === null
             ? null
-            : PaceZoneSet::forMas($physicalData->user, $physicalData->mas_seconds_per_km)->id;
+            : PaceZoneSet::forMas($physicalData)->id;
     }
 }

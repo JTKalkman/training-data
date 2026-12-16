@@ -30,7 +30,7 @@ class BackfillPaceZones extends Command
                 if ($mas === null) return;
 
                 $set = $physicalData->activePaceZoneSet
-                    ?? PaceZoneSet::forMas($user, $physicalData, $mas);
+                    ?? PaceZoneSet::forMas($physicalData);
 
                 $trainingSession->update([
                     'pace_zone_set_id' => $set->id,
