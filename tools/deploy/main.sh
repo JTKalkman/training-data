@@ -54,7 +54,7 @@ if [ ! -f "$CRON_FILE" ]; then
 fi
 
 # Bring workers/php-fpm up to date with new code
-sudo systemctl reload php8.3-fpm.service
+sudo systemctl reload php8.5-fpm.service
 php artisan queue:restart
 
 # Back up
